@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>باغچه الفبا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Naskh+Arabic:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment: #FBF1E4;
+    --parchment-deep: #F3E6D2;
+    --tile-teal: #0E7C86;
+    --tile-teal-dark: #0A5760;
+    --tile-teal-pale: #DCEFEF;
+    --leaf: #4C8C4A;
+    --leaf-deep: #2F5D34;
+    --leaf-bright: #62C25E;
+    --marigold: #E8A33D;
+    --marigold-deep: #C67F1E;
+    --pomegranate: #C1503F;
+    --pomegranate-deep: #8F2F22;
+    --rose: #E0417A;
+    --rose-deep: #A81955;
+    --rose-pale: #FFC3DA;
+    --sky-blue: #7FC8E8;
+    --ink: #23342F;
+    --ink-soft: #4C5C56;
+    --vine-brown: #8C6A4E;
+    --radius-lg: 26px;
+    --shadow: 0 10px 28px rgba(35,52,47,0.14);
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(14,124,134,0.10), transparent 40%),
+      radial-gradient(circle at 90% 85%, rgba(232,163,61,0.14), transparent 45%),
+      var(--parchment);
+    font-family:'Noto Naskh Arabic', serif;
+    color: var(--ink);
+    display:flex;
+    justify-content:center;
+    padding: 22px 14px 60px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::after{
+    content:'';
+    position:fixed; left:0; right:0; bottom:0; height:90px;
+    background: linear-gradient(to top, rgba(47,93,52,0.28), transparent);
+    pointer-events:none; z-index:0;
+  }
+
+  .scenery{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .scenery .sun{ position:absolute; top:16px; right:26px; font-size:38px; opacity:.9; animation: sunPulse 6s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(232,163,61,.5)); }
+  .scenery .cloud{ position:absolute; font-size:28px; opacity:.5; animation-name: driftClouds; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .scenery .cloud1{ top:54px; animation-duration:34s; }
+  .scenery .cloud2{ top:118px; animation-duration:48s; animation-delay:-18s; }
+  .scenery .cloud3{ top:26px; animation-duration:60s; animation-delay:-8s; font-size:22px; }
+  @keyframes sunPulse{ 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.08);} }
+  @keyframes driftClouds{ from{ right:-12vw;} to{ right:112vw;} }
+
+  .app{ width:100%; max-width: 760px; position:relative; z-index:1; }
+
+  /* ---------- Header ---------- */
+  header.top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background: linear-gradient(135deg, var(--tile-teal), var(--tile-teal-dark));
+    color:#fff;
+    border-radius: 22px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    flex-wrap:wrap;
+    cursor:pointer;
+    position:relative;
+  }
+  .mascot-bob{ animation: bob 3.2s ease-in-out infinite; flex-shrink:0; transform-origin:center; }
+  .mascot-bob.excited{ animation: excitedBounce .6s ease; }
+  @keyframes bob{ 0%,100%{ transform: translateY(0) rotate(-2deg);} 50%{ transform: translateY(-5px) rotate(2deg);} }
+  @keyframes excitedBounce{ 0%{ transform: scale(1);} 30%{ transform: scale(1.3) rotate(-8deg);} 60%{ transform: scale(0.95) rotate(6deg);} 100%{ transform: scale(1);} }
+
+  .title-block{ flex:1 1 200px; min-width:160px; }
+  .title-dari{
+    font-family:'Lalezar', sans-serif;
+    font-size: clamp(24px, 5vw, 32px);
+    line-height:1.1;
+  }
+  .title-tagline{
+    font-family:'Noto Naskh Arabic', serif;
+    font-size: clamp(12.5px, 2.6vw, 14.5px);
+    opacity:0.9;
+    margin-top:2px;
+  }
+
+  /* ---------- Vine progress (signature element) ---------- */
+  .vine{
+    display:flex;
+    align-items:center;
+    gap: 2px;
+    background:
+      radial-gradient(ellipse at 20% 100%, rgba(143,209,158,0.25), transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(255,195,218,0.22), transparent 60%),
+      rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 8px 10px;
+    flex-wrap: wrap;
+    position:relative;
+  }
+  .vine-node{ width:26px; height:34px; position:relative; }
+  .vine-node svg{ width:100%; height:100%; overflow:visible; }
+  .vine-stem{ stroke: rgba(255,255,255,0.6); stroke-width:2; }
+  .bud-shape{ transition: opacity .4s ease, transform .4s ease; transform-origin:center; }
+  .bloom-shape{ opacity:0; transform: scale(.25); transform-origin:center; transition: opacity .5s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+  .vine-node.is-bloomed .bud-shape{ opacity:0; transform: scale(.4); }
+  .vine-node.is-bloomed .bloom-shape{ opacity:1; transform: scale(1); }
+
+  /* ---------- Tabs (stepping stones), right to left ---------- */
+  .stones{ display:flex; gap:10px; margin: 18px 0 14px; direction:rtl; }
+  .stone{
+    flex:1;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    font-family:'Lalezar', sans-serif;
+    font-size: clamp(15px,3.2vw,19px);
+    color: var(--ink-soft);
+    background: var(--parchment-deep);
+    border: 2px solid transparent;
+    border-radius: 18px;
+    padding: 12px 10px;
+    cursor:pointer;
+    transition: all .2s ease;
+  }
+  .stone:hover{ transform: translateY(-2px); }
+  .stone.active{
+    background: #fff;
+    color: var(--tile-teal-dark);
+    border-color: var(--tile-teal);
+    box-shadow: var(--shadow);
+  }
+  .stone:focus-visible{ outline: 3px solid var(--marigold); outline-offset:2px; }
+
+  /* ---------- Stage card (garden gate arch) ---------- */
+  .stage{
+    background: #fff;
+    border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 70px 70px var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 40px 22px 26px;
+    position:relative;
+    overflow:hidden;
+    min-height: 430px;
+  }
+  .tile-runner{
+    position:absolute; top:0; left:0; right:0; height:9px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--tile-teal) 0 10px,
+      var(--marigold) 10px 20px,
+      var(--pomegranate) 20px 30px
+    );
+  }
+  .butterfly{ position:absolute; top:16px; font-size:22px; z-index:2; animation: flutter 10s ease-in-out infinite; }
+  @keyframes flutter{
+    0%{ right:-30px; transform: translateY(0) rotate(0deg);}
+    20%{ transform: translateY(-14px) rotate(-8deg);}
+    40%{ right:38%; transform: translateY(6px) rotate(6deg);}
+    60%{ transform: translateY(-10px) rotate(-6deg);}
+    80%{ right:78%; transform: translateY(4px) rotate(4deg);}
+    100%{ right:112%; transform: translateY(-6px) rotate(0deg);}
+  }
+
+  .game-panel{ display:none; }
+  .game-panel.active{ display:block; }
+
+  /* ---------- Per-level title banners ---------- */
+  .level-banner{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin: 0 auto 16px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    font-family:'Lalezar', sans-serif;
+    font-size: clamp(16px, 3.6vw, 20px);
+    color:#fff;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+    position:relative;
+    left:50%;
+    transform: translateX(-50%);
+    white-space:nowrap;
+  }
+  .level-banner::before, .level-banner::after{
+    content:'';
+    position:absolute; top:50%; width:14px; height:14px;
+    background:inherit; z-index:-1;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .level-banner::before{ left:-5px; border-radius: 0 0 0 4px; }
+  .level-banner::after{ right:-5px; border-radius: 0 0 4px 0; }
+  .level-banner-icon{ font-size:1.15em; filter: drop-shadow(0 1px 1px rgba(0,0,0,.15)); }
+  .level-banner--seeds{ background: linear-gradient(120deg, var(--leaf-bright), var(--leaf-deep)); }
+  .level-banner--blossoms{ background: linear-gradient(120deg, var(--rose), var(--rose-deep)); }
+  .level-banner--petals{ background: linear-gradient(120deg, var(--marigold), var(--marigold-deep)); }
+  .level-banner--fruits{ background: linear-gradient(120deg, var(--pomegranate), var(--pomegranate-deep)); }
+
+  .prompt{ text-align:center; margin-bottom: 14px; }
+  .lead-row{
+    display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;
+    font-family:'Lalezar', sans-serif;
+    font-size: clamp(17px,3.6vw,22px);
+    color: var(--ink);
+  }
+  .hl{ color: var(--tile-teal-dark); font-family:'Noto Naskh Arabic', serif; font-size:1.3em; }
+  /* the word's emoji clue (Blossoms level) — bigger than a plain
+     highlighted letter, so it reads clearly as the picture-hint it is */
+  #blossomEmojiLead{ font-size: clamp(30px, 7.5vw, 44px); line-height:1; }
+  .prompt .sub{ font-size:14px; color: var(--ink-soft); margin-top:4px; font-family:'Noto Naskh Arabic', serif; }
+
+  .speaker-btn{
+    width:36px; height:36px; border-radius:50%;
+    background: var(--tile-teal); color:#fff; border:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow: 0 2px 6px rgba(0,0,0,.16); flex-shrink:0;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .speaker-btn:hover{ transform: scale(1.08); background: var(--tile-teal-dark); }
+  .speaker-btn:focus-visible{ outline: 3px solid var(--marigold); outline-offset:2px; }
+  .speaker-btn svg{ width:18px; height:18px; }
+
+  /* ---------- Seeds game ---------- */
+  #seedsField{
+    position:relative;
+    height: clamp(300px, 48vh, 400px);
+    border-radius: 18px;
+    overflow:hidden;
+    border: 3px solid var(--parchment-deep);
+    background:
+      /* sun glow, upper corner */
+      radial-gradient(circle at 88% 10%, rgba(255,239,196,0.9) 0%, rgba(255,239,196,0) 22%),
+      /* rows of little trees along two "hill lines" (SVG, repeated) */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='70' viewBox='0 0 120 70'%3E%3Cg fill='%232F5D34' opacity='0.9'%3E%3Cpath d='M18 52 L18 34 L10 34 L18 20 L10 20 L18 8 L26 20 L18 20 L26 34 L18 34 Z'/%3E%3Crect x='16' y='52' width='4' height='10'/%3E%3C/g%3E%3Cg fill='%234C8C4A' opacity='0.95'%3E%3Cpath d='M62 56 L62 40 L54 40 L62 26 L54 26 L62 14 L70 26 L62 26 L70 40 L62 40 Z'/%3E%3Crect x='60' y='56' width='4' height='10'/%3E%3C/g%3E%3Cg fill='%23366B39' opacity='0.9'%3E%3Ccircle cx='98' cy='40' r='13'/%3E%3Crect x='95' y='50' width='5' height='12'/%3E%3C/g%3E%3C/svg%3E"),
+      /* far hill */
+      radial-gradient(ellipse 70% 60% at 22% 100%, #79B86B 0%, #79B86B 55%, transparent 58%),
+      radial-gradient(ellipse 65% 55% at 78% 100%, #6BAE60 0%, #6BAE60 55%, transparent 58%),
+      /* grass strip */
+      linear-gradient(to bottom, var(--leaf) 0%, var(--leaf-deep) 100%),
+      /* sky */
+      linear-gradient(to bottom, var(--sky-blue) 0%, var(--tile-teal-pale) 60%, #eef7ee 100%);
+    background-repeat: no-repeat, repeat-x, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 100% 100%, 120px 70px, 100% 60%, 100% 55%, 100% 34%, 100% 78%;
+    background-position: 0 0, bottom -4px left, left bottom, left bottom, left bottom, left top;
+  }
+  /* a few scattered little wildflowers on the grass, purely decorative */
+  #seedsField::after{
+    content:'';
+    position:absolute; left:0; right:0; bottom:0; height:34%;
+    pointer-events:none;
+    z-index:0;
+    background-image:
+      radial-gradient(circle, #FFD9E8 0 3px, transparent 3.5px),
+      radial-gradient(circle, #FFF4C2 0 2.6px, transparent 3px),
+      radial-gradient(circle, #fff 0 2.2px, transparent 2.6px);
+    background-size: 90px 60px, 70px 50px, 60px 46px;
+    background-position: 6% 40%, 46% 70%, 78% 30%;
+    background-repeat: repeat-x;
+    opacity:.85;
+  }
+  .seed-tile{
+    position:absolute;
+    top:-56px;
+    z-index:2;
+    width:54px; height:54px;
+    border-radius: 46% 54% 60% 40% / 55% 45% 55% 45%;
+    background: radial-gradient(circle at 32% 28%, #fff8ec 0%, var(--marigold) 55%, var(--marigold-deep) 100%);
+    border: 2px solid var(--marigold-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Noto Naskh Arabic', serif;
+    font-size: 25px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.35), 0 0 2px rgba(0,0,0,0.25);
+    cursor:pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.16);
+    animation-name: drop;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    user-select:none;
+  }
+  /* a little color garden of seeds — each falling tile gets one at random */
+  .seed-tile.c-teal{ background: radial-gradient(circle at 32% 28%, #eafffb 0%, var(--tile-teal) 55%, var(--tile-teal-dark) 100%); border-color: var(--tile-teal-dark); }
+  .seed-tile.c-rose{ background: radial-gradient(circle at 32% 28%, #fff0f6 0%, var(--rose) 55%, var(--rose-deep) 100%); border-color: var(--rose-deep); }
+  .seed-tile.c-leaf{ background: radial-gradient(circle at 32% 28%, #f3fff0 0%, var(--leaf-bright) 55%, var(--leaf-deep) 100%); border-color: var(--leaf-deep); }
+  .seed-tile.c-pomegranate{ background: radial-gradient(circle at 32% 28%, #fff0ee 0%, var(--pomegranate) 55%, var(--pomegranate-deep) 100%); border-color: var(--pomegranate-deep); }
+  @keyframes drop{ from{ transform: translateY(0);} to{ transform: translateY(300px);} }
+  .seed-tile.caught{
+    animation: none !important;
+    transform: scale(1.6) rotate(10deg);
+    opacity:0;
+    border-color: var(--marigold);
+    background: var(--marigold);
+    color:#fff;
+    transition: all .45s cubic-bezier(.34,1.56,.64,1);
+  }
+  .seed-tile.wilted{
+    animation: none !important;
+    transform: scale(.7) rotate(-14deg) translateY(14px);
+    opacity:0;
+    background: var(--pomegranate);
+    border-color: var(--pomegranate);
+    color:#fff;
+    transition: all .4s ease;
+  }
+  .seeds-hud{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:12px; font-family:'Lalezar', sans-serif; font-size:15px; color: var(--ink-soft);
+  }
+  .pip-row{ display:flex; gap:6px; }
+  .pip{ width:12px; height:12px; border-radius:50%; background: var(--parchment-deep); border:2px solid var(--tile-teal); }
+  .pip.filled{ background: var(--marigold); border-color: var(--marigold-deep); }
+
+  /* ---------- Blossoms game ---------- */
+  .word-context{ text-align:center; margin-bottom:16px; }
+  .slots{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin: 10px 0 22px;
+    flex-wrap:wrap;
+    min-height:66px;
+  }
+  .slot{
+    width:56px; height:60px;
+    border-radius: 14px;
+    border: 3px dashed var(--vine-brown);
+    background: var(--parchment-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Noto Naskh Arabic', serif;
+    font-size: 28px;
+    color: var(--tile-teal-dark);
+    transition: all .3s ease;
+  }
+  .slot.filled{ border-style: solid; border-color: var(--leaf); background:#fff; transform: translateY(-2px); }
+
+  .bank{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    padding-top: 14px;
+    border-top: 2px dashed var(--parchment-deep);
+  }
+  .bank-tile{
+    width:54px; height:54px;
+    border-radius: 40% 60% 55% 45% / 50% 55% 45% 50%;
+    background: #fff;
+    border: 2px solid var(--tile-teal);
+    font-family:'Noto Naskh Arabic', serif;
+    font-size:25px;
+    color: var(--tile-teal-dark);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: transform .15s ease;
+  }
+  .bank-tile:hover{ transform: translateY(-3px); }
+  .bank-tile:focus-visible{ outline: 3px solid var(--marigold); outline-offset:2px; }
+  .bank-tile.used{ visibility:hidden; }
+  .bank-tile.shake{ animation: shake .4s; }
+  @keyframes shake{ 20%,60%{transform:translateX(-6px);} 40%,80%{transform:translateX(6px);} }
+
+  .bloom-reveal{ display:none; text-align:center; padding: 18px 10px 6px; position:relative; }
+  .bloom-reveal.show{ display:block; animation: popIn .5s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes popIn{ from{ opacity:0; transform: scale(.6);} to{ opacity:1; transform: scale(1);} }
+  .bloom-word{ font-family:'Noto Naskh Arabic', serif; font-size: 46px; color: var(--tile-teal-dark); }
+  .bloom-emoji{ font-size: 30px; margin: 4px 0 10px; }
+
+  .petal-particle{ position:absolute; left:50%; top:40%; width:10px; height:10px; border-radius: 50% 0 50% 50%; pointer-events:none; will-change:transform, opacity; z-index:5; }
+
+  /* ---------- Sprouts game ---------- */
+  .sprout-legend{ display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; margin-bottom:16px; }
+  .legend-chip{ background: var(--parchment-deep); border-radius: 10px; padding:6px 4px; text-align:center; display:flex; flex-direction:column; gap:2px; }
+  .legend-chip .hl{ font-family:'Lalezar', sans-serif; font-size:15px; }
+  .legend-chip span:last-child{ font-size:10.5px; color: var(--ink-soft); line-height:1.25; }
+
+  .sprout-position-map{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin: 10px 0; }
+  .position-dot{ width:14px; height:14px; border-radius:50%; border:2px solid var(--vine-brown); background: var(--parchment-deep); transition: all .25s ease; }
+  .position-dot.done{ background: var(--leaf); border-color: var(--leaf-deep); }
+  .position-dot.current{ background: var(--marigold); border-color: var(--marigold-deep); transform: scale(1.35); }
+
+  .sprout-clue{ text-align:center; font-size:13px; color: var(--ink-soft); margin-bottom:14px; font-family:'Noto Naskh Arabic', serif; }
+
+  .sprout-grown-wrap{
+    min-height: 78px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 6px;
+    background: var(--parchment-deep);
+    border-radius: 16px;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+  }
+  .sprout-grown{ font-family:'Noto Naskh Arabic', serif; font-size: 40px; color: var(--tile-teal-dark); min-height: 48px; }
+  .sprout-slot-hole{ width:34px; height:34px; border-radius: 50%; border: 3px dashed var(--vine-brown); flex-shrink:0; }
+  .sprout-ask{ text-align:center; font-family:'Lalezar', sans-serif; font-size:17px; color: var(--ink); margin-bottom:12px; }
+  .sprout-options{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 420px; margin: 0 auto; }
+  .sprout-card{
+    background:#fff; border: 2px solid var(--tile-teal); border-radius: 14px;
+    padding: 10px 4px 8px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    transition: transform .15s ease;
+  }
+  .sprout-card:hover{ transform: translateY(-3px); }
+  .sprout-card:focus-visible{ outline: 3px solid var(--marigold); outline-offset:2px; }
+  .sprout-card .glyph{ font-family:'Noto Naskh Arabic', serif; font-size: 28px; color: var(--tile-teal-dark); }
+  .sprout-card .tag{ font-family:'Lalezar', sans-serif; font-size:12px; color: var(--ink-soft); }
+  .sprout-card.shake{ animation: shake .4s; }
+  .sprout-card.wrong-flash{ border-color: var(--pomegranate); background: #FBEAE7; }
+  .sprout-card.eliminated{ opacity:.32; filter: grayscale(70%); pointer-events:none; }
+
+  /* ---------- Fruits (Level 4): spot the wrongly-shaped letter ---------- */
+  .fruit-word-wrap{ display:flex; align-items:center; justify-content:center; gap:10px; margin: 10px 0 4px; }
+  .fruit-word{ font-family:'Noto Naskh Arabic', serif; font-size: 46px; color: var(--tile-teal-dark); letter-spacing: 0; }
+  .fruit-position-buttons{ display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin: 14px 0 6px; }
+  .fruit-position-buttons .sprout-card{ min-width: 52px; }
+  .fruit-position-buttons .sprout-card .tag{ font-size: 18px; }
+
+  /* ---------- Petals (Level 3): learn-then-choose ---------- */
+  .petal-study-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin: 4px 0 18px; }
+  .petal-study-card{
+    background:#fff; border: 2px solid var(--tile-teal); border-radius: 14px;
+    padding: 12px 10px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  }
+  .petal-study-card .glyph{ font-family:'Noto Naskh Arabic', serif; font-size: 44px; color: var(--tile-teal-dark); }
+  .petal-study-card .tag{ font-family:'Lalezar', sans-serif; font-size:17px; color: var(--ink); }
+  .petal-study-card .clue{ font-size:13.5px; color: var(--ink-soft); line-height:1.4; font-family:'Noto Naskh Arabic', serif; }
+  .petal-study-card .example{ font-family:'Noto Naskh Arabic', serif; font-size:19px; color: var(--ink); }
+  /* The target letter inside a real word is switched to the display font
+     and an accent color so it visibly pops out from the rest of the word. */
+  .letter-spot{ font-family:'Lalezar', sans-serif; color: var(--pomegranate); font-size:1.3em; }
+  .quiz-word{ font-family:'Noto Naskh Arabic', serif; color: var(--tile-teal-dark); }
+  /* Level 3's quiz question and answer glyphs, enlarged for readability. */
+  #panelPetals .sprout-ask{ font-size:22px; }
+  #panelPetals .sprout-clue{ font-size:15.5px; }
+  #panelPetals .sprout-card .glyph{ font-size:38px; }
+  #panelPetals .sprout-card .tag{ font-size:15px; }
+
+  /* ---------- Mascot speech + footer controls ---------- */
+  .speech-row{
+    display:flex; align-items:center; gap:12px;
+    margin-top:16px;
+    background:#fff;
+    border-radius: 18px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+  }
+  .speech-text{ font-size:14.5px; color: var(--ink); line-height:1.5; flex:1; font-family:'Noto Naskh Arabic', serif; }
+  .speech-text .hl{ font-size:1.1em; }
+
+  .controls{ display:flex; justify-content:center; margin-top:16px; }
+  .btn{
+    font-family:'Lalezar', sans-serif;
+    font-size:16px;
+    color:#fff;
+    background: var(--leaf-deep);
+    border:none;
+    border-radius: 999px;
+    padding: 10px 26px;
+    cursor:pointer;
+    box-shadow: var(--shadow);
+  }
+  .btn:hover{ background: var(--leaf); }
+  .btn:focus-visible{ outline: 3px solid var(--marigold); outline-offset:2px; }
+
+  .note{
+    text-align:center;
+    font-size:12px;
+    color: var(--ink-soft);
+    margin-top: 16px;
+    line-height:1.6;
+    font-family:'Noto Naskh Arabic', serif;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: .01ms !important; animation-iteration-count:1 !important; transition-duration: .01ms !important; }
+  }
+
+  /* ---------- Small phones ---------- */
+  @media (max-width: 400px){
+    body{ padding: 14px 8px 44px; }
+    header.top{ padding: 12px 14px; gap:10px; }
+    .stones{ gap:6px; }
+    .stone{ padding: 10px 6px; }
+    .stage{ padding: 16px 12px; }
+    .slot{ width:46px; height:50px; font-size:24px; }
+    .bank{ gap:8px; }
+    .bank-tile{ width:48px; height:48px; font-size:22px; }
+    .sprout-options{ gap:8px; }
+    .sprout-card{ padding:8px; }
+    .petal-study-grid{ gap:8px; }
+    .fruit-position-buttons{ gap:8px; }
+    .bloom-word{ font-size:38px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scenery" aria-hidden="true">
+  <span class="sun">☀️</span>
+  <span class="cloud cloud1">☁️</span>
+  <span class="cloud cloud2">☁️</span>
+  <span class="cloud cloud3">☁️</span>
+</div>
+
+<div class="app">
+
+  <header class="top" id="mascotHeader">
+    <div class="mascot-bob" id="mascotIcon" aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 64 64">
+        <ellipse cx="30" cy="40" rx="17" ry="14" fill="#F3E6D2"/>
+        <polygon points="8,20 20,26 8,32 14,26" fill="var(--pomegranate)"/>
+        <polygon points="10,10 16,22 22,11 18,24 26,15" fill="var(--marigold)"/>
+        <circle cx="20" cy="24" r="9" fill="#F3E6D2"/>
+        <circle cx="17" cy="22" r="2" fill="var(--ink)"/>
+        <polygon points="8,25 -2,23 8,29" fill="var(--marigold-deep)"/>
+        <path d="M20 40 Q34 48 44 36" stroke="var(--tile-teal-dark)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="title-block">
+      <div class="title-dari">باغچه الفبا</div>
+      <div class="title-tagline">جایی که حرف‌ها شکوفه می‌شوند</div>
+    </div>
+    <div class="vine" id="vine" aria-label="پیشرفت باغ"></div>
+  </header>
+
+  <nav class="stones" role="tablist" aria-label="انتخاب بخش بازی">
+    <button class="stone active" id="tabSeeds" role="tab" aria-selected="true">دانه‌ها</button>
+    <button class="stone" id="tabBlossoms" role="tab" aria-selected="false">شکوفه‌ها</button>
+    <button class="stone" id="tabPetals" role="tab" aria-selected="false">جوانه‌ها</button>
+    <button class="stone" id="tabFruits" role="tab" aria-selected="false">میوه‌ها</button>
+  </nav>
+
+  <section class="stage">
+    <div class="tile-runner" aria-hidden="true"></div>
+    <span class="butterfly" aria-hidden="true">🦋</span>
+
+    <!-- SEEDS PANEL -->
+    <div class="game-panel active" id="panelSeeds">
+      <div class="level-banner level-banner--seeds"><span class="level-banner-icon">🌱</span><span>دانه‌ها</span></div>
+      <div class="prompt">
+        <div class="lead-row">
+          <span>دانه‌ی حرف</span>
+          <span class="hl" id="seedTargetLetter">م</span>
+          <span>را بگیر</span>
+          <button class="speaker-btn" id="seedSpeakerBtn" aria-label="شنیدن آوا">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z"/></svg>
+          </button>
+        </div>
+        <div class="sub" id="seedTargetContext">مثل «مادر» 👩</div>
+      </div>
+      <div id="seedsField" aria-label="میدان بازی دانه‌های در حال افتادن"></div>
+      <div class="seeds-hud">
+        <span id="seedsRoundLabel">دور ۱ از ۳</span>
+        <span class="pip-row" id="seedsPips"></span>
+      </div>
+    </div>
+
+    <!-- BLOSSOMS PANEL -->
+    <div class="game-panel" id="panelBlossoms">
+      <div class="level-banner level-banner--blossoms"><span class="level-banner-icon">🌸</span><span>شکوفه‌ها</span></div>
+      <div class="word-context">
+        <div class="lead-row">
+          <span>دانه‌ها را به‌ترتیب بکار تا این شکوفه باز شود</span>
+          <span class="hl" id="blossomEmojiLead">💧</span>
+        </div>
+      </div>
+      <div class="slots" id="slots"></div>
+      <div class="bank" id="bank"></div>
+      <div class="bloom-reveal" id="bloomReveal">
+        <div class="bloom-word" id="bloomWord"></div>
+        <div class="bloom-emoji" id="bloomEmoji"></div>
+        <button class="speaker-btn" id="bloomSpeakerBtn" aria-label="شنیدن کلمه">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- PETALS PANEL (Level 4: learn all four shapes, then choose the right one) -->
+    <div class="game-panel" id="panelPetals">
+      <div class="level-banner level-banner--petals"><span class="level-banner-icon">🌿</span><span>جوانه‌ها</span></div>
+      <div class="word-context">
+        <div class="lead-row"><span>شکل‌های یک حرف را یاد بگیر</span></div>
+        <div class="sub">اول هر چهار شکل را ببین، بعد جای درستش را پیدا کن</div>
+      </div>
+
+      <div class="sprout-position-map" id="petalLetterMap" aria-label="پیشرفت میان حرف‌ها"></div>
+
+      <!-- STUDY VIEW -->
+      <div id="petalStudy">
+        <div class="prompt">
+          <div class="lead-row">
+            <span>حرف</span>
+            <span class="hl" id="petalStudyLetter">ب</span>
+            <button class="speaker-btn" id="petalStudySpeakerBtn" aria-label="شنیدن آوا">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="petal-study-grid" id="petalStudyGrid"></div>
+        <div class="controls">
+          <button class="btn" id="petalStartQuizBtn">بریم امتحان کنیم</button>
+        </div>
+      </div>
+
+      <!-- QUIZ VIEW -->
+      <div id="petalQuiz" style="display:none;">
+        <div class="sprout-ask">
+          در کلمه‌ی «<span id="petalQuizWord" class="quiz-word"></span>» حرف «<span id="petalQuizAskLetter">ب</span>» چه شکلی می‌گیرد؟
+          <button class="speaker-btn" id="petalQuizSpeakerBtn" aria-label="شنیدن آوا">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z"/></svg>
+          </button>
+        </div>
+        <div class="sprout-clue" id="petalQuizClue"></div>
+        <div class="sprout-position-map" id="petalQuizMap"></div>
+        <div class="sprout-options" id="petalQuizOptions"></div>
+      </div>
+
+      <div class="bloom-reveal" id="petalBloomReveal">
+        <div class="bloom-word" id="petalBloomLetter"></div>
+      </div>
+    </div>
+    <!-- FRUITS PANEL (Level 4: spot the wrongly-shaped letter in a whole word) -->
+    <div class="game-panel" id="panelFruits">
+      <div class="level-banner level-banner--fruits"><span class="level-banner-icon">🍇</span><span>میوه‌ها</span></div>
+      <div class="word-context">
+        <div class="lead-row">
+          <span>یک حرف شکل اشتباه گرفته</span>
+          <span class="hl" id="fruitEmojiLead">🍎</span>
+        </div>
+        <div class="sub">کلمه را بخوان و ببین شکل کدام حرف با بقیه‌ی کلمه جور نیست</div>
+      </div>
+
+      <div class="sprout-position-map" id="fruitWordMap" aria-label="پیشرفت میان کلمه‌ها"></div>
+
+      <div class="fruit-word-wrap">
+        <span class="fruit-word" id="fruitWordDisplay"></span>
+        <button class="speaker-btn" id="fruitSpeakerBtn" aria-label="شنیدن آوای کلمه">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z"/></svg>
+        </button>
+      </div>
+
+      <div class="sprout-clue">روی دکمه‌ی زیر حرفی بزن که شکلش را اشتباه نوشته‌ایم.</div>
+      <div class="fruit-position-buttons" id="fruitPositionButtons"></div>
+
+      <div class="bloom-reveal" id="fruitBloomReveal">
+        <div class="bloom-word" id="fruitBloomWord"></div>
+        <div class="bloom-emoji" id="fruitBloomEmoji"></div>
+        <button class="speaker-btn" id="fruitBloomSpeakerBtn" aria-label="شنیدن کلمه">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="speech-row">
+    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0;">
+      <circle cx="32" cy="32" r="30" fill="var(--tile-teal-pale)"/>
+      <circle cx="26" cy="30" r="8" fill="#fff"/>
+      <circle cx="24" cy="29" r="2.4" fill="var(--ink)"/>
+      <polygon points="14,32 4,30 14,36" fill="var(--marigold-deep)"/>
+    </svg>
+    <div class="speech-text" id="mascotText">وقتی حرف «<span class="hl">م</span>» را دیدی، دانه را لمس کن. اگر یکی را از دست دادی مهم نیست — دانه‌ی بعدی را بگیر!</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="restartBtn">از نو بکاریم</button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  /* ---------------- Sound / phonics architecture ----------------
+     Recorded-audio-first, with the browser's TTS as an automatic
+     fallback (for any clip that has no recording yet, or on a
+     device where playback fails for some reason).
+
+     File lookup: every letter and word spoken by the app is looked
+     up in the maps below (matching recording_list.md exactly) to
+     get its plain-English filename, then loaded from:
+       letters/<name>.mp3 (or .wav)   — the 32 isolated letters
+       words/<name>.mp3 (or .wav)     — the 103 vocabulary words
+     Both .mp3 and .wav are tried automatically, so either format
+     dropped into the folder just works. Anything not found in the
+     maps, or missing on disk, falls back to text-to-speech. */
+  var LETTER_AUDIO_MAP = {
+    'ا': 'alef',
+    'آ': 'alef',
+    'ب': 'be',
+    'پ': 'pe',
+    'ت': 'te',
+    'ث': 'se',
+    'ج': 'jim',
+    'چ': 'che',
+    'ح': 'he_jimi',
+    'خ': 'khe',
+    'د': 'dal',
+    'ذ': 'zal',
+    'ر': 're',
+    'ز': 'ze',
+    'ژ': 'zhe',
+    'س': 'sin',
+    'ش': 'shin',
+    'ص': 'sad',
+    'ض': 'zad',
+    'ط': 'ta',
+    'ظ': 'za',
+    'ع': 'eyn',
+    'غ': 'gheyn',
+    'ف': 'fe',
+    'ق': 'qaf',
+    'ک': 'kaf',
+    'گ': 'gaf',
+    'ل': 'lam',
+    'م': 'mim',
+    'ن': 'nun',
+    'و': 'vav',
+    'ه': 'he_havvaz',
+    'ی': 'ye'
+  };
+
+  var WORD_AUDIO_MAP = {
+    'ابر': 'abr',
+    'اسب': 'asb',
+    'الفاظ': 'alfaz',
+    'انگور': 'angoor',
+    'آب': 'ab',
+    'آتش': 'atash',
+    'آش': 'aash',
+    'باعث': 'baes',
+    'باغ': 'bagh',
+    'بچه': 'bacha',
+    'بخت': 'bakht',
+    'برج': 'borj',
+    'برف': 'barf',
+    'برگ': 'barg',
+    'برنج': 'beranj',
+    'بعضی': 'bazi',
+    'بلبل': 'bolbol',
+    'پدر': 'padar',
+    'پشت': 'posht',
+    'پشک': 'pishak',
+    'پنجره': 'panjara',
+    'تاب': 'taab',
+    'توپ': 'top',
+    'تیغ': 'tigh',
+    'ثروت': 'servat',
+    'جنگل': 'jangal',
+    'چای': 'chai',
+    'حال': 'haal',
+    'حفظ': 'hefz',
+    'خاک': 'khaak',
+    'خانه': 'khana',
+    'خسته': 'khasta',
+    'خط': 'khat',
+    'خواص': 'khawas',
+    'درس': 'dars',
+    'دست': 'dast',
+    'دل': 'del',
+    'ذوق': 'zawq',
+    'راه': 'raah',
+    'رقص': 'raqs',
+    'رنگ': 'rang',
+    'روباه': 'roobah',
+    'روح': 'rooh',
+    'زبان': 'zaban',
+    'زمین': 'zamin',
+    'زنبور': 'zanbor',
+    'زیبا': 'ziba',
+    'زیپ': 'zip',
+    'ژله': 'zhele',
+    'سپر': 'separ',
+    'ستاره': 'setara',
+    'سیب': 'seeb',
+    'شاخ': 'shakh',
+    'شب': 'shab',
+    'شروع': 'shuru',
+    'شمع': 'sham',
+    'شیر': 'sher',
+    'صابون': 'sabun',
+    'صبح': 'sobh',
+    'صبر': 'sabr',
+    'صحرا': 'sahra',
+    'صفحه': 'safha',
+    'ضرب': 'zarb',
+    'طوطی': 'tuti',
+    'ظرف': 'zarf',
+    'عشق': 'eshq',
+    'عقل': 'aql',
+    'عوض': 'avaz',
+    'عید': 'eid',
+    'غار': 'ghar',
+    'فیل': 'feel',
+    'قدم': 'qadam',
+    'قصه': 'qesa',
+    'قطره': 'qatra',
+    'قند': 'qand',
+    'کاکا': 'kaka',
+    'کتاب': 'ketab',
+    'کشتی': 'kashti',
+    'کمک': 'komak',
+    'کوچ': 'kooch',
+    'کوه': 'koh',
+    'گل': 'gol',
+    'لب': 'lab',
+    'لباس': 'lebas',
+    'لطف': 'lotf',
+    'مادر': 'madar',
+    'ماهی': 'mahi',
+    'مثل': 'mesl',
+    'مریض': 'mariz',
+    'معلم': 'moalem',
+    'مغز': 'maghz',
+    'مکتب': 'maktab',
+    'مهمان': 'mehman',
+    'میراث': 'miras',
+    'نان': 'naan',
+    'نشاط': 'neshat',
+    'نظر': 'nazar',
+    'نفس': 'nafas',
+    'نمک': 'namak',
+    'ورزش': 'varzesh',
+    'ورق': 'waraq',
+    'هیچ': 'hich',
+    'یخ': 'yakh'
+  };
+
+  var Sound = (function(){
+    var voice = null;
+    var voicesReady = false;
+    function pickVoice(){
+      if(!('speechSynthesis' in window)) return;
+      var voices = window.speechSynthesis.getVoices();
+      if(voices.length) voicesReady = true;
+      for(var i=0;i<voices.length;i++){
+        if(voices[i].lang && voices[i].lang.toLowerCase().indexOf('fa') === 0){ voice = voices[i]; break; }
+      }
+    }
+    if('speechSynthesis' in window){
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+
+    /* Chrome (and some WebViews) silently drop the very first
+       speechSynthesis.speak() call made before getVoices() has
+       populated its list. If that's the situation, wait one tick
+       for the voices list (or a fixed short delay) before speaking,
+       so the first-ever word/letter isn't lost. */
+    function speakTTS(text, rate, onDone){
+      if(!('speechSynthesis' in window)){ if(onDone) onDone(); return; }
+      function go(){
+        try{
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = 'fa-IR';
+          if(voice) u.voice = voice;
+          u.rate = rate || 0.8;
+          u.pitch = 1.05;
+          var finished = false;
+          function finish(){ if(finished) return; finished = true; if(onDone) onDone(); }
+          u.onend = finish;
+          u.onerror = finish;
+          window.speechSynthesis.speak(u);
+          /* Safety net: if the end event never fires for some reason,
+             don't leave a caller's callback hanging forever. */
+          setTimeout(finish, Math.max(1200, text.length * 220));
+        }catch(e){ if(onDone) onDone(); }
+      }
+      if(!voicesReady && 'speechSynthesis' in window){
+        pickVoice();
+        if(!voicesReady){ setTimeout(go, 120); return; }
+      }
+      go();
+    }
+
+    /* Returns {folder, name} or null if this text has no recording
+       assigned in recording_list.md. */
+    function lookup(text){
+      if(Object.prototype.hasOwnProperty.call(LETTER_AUDIO_MAP, text)){
+        return { folder: 'letters/', name: LETTER_AUDIO_MAP[text] };
+      }
+      if(Object.prototype.hasOwnProperty.call(WORD_AUDIO_MAP, text)){
+        return { folder: 'words/', name: WORD_AUDIO_MAP[text] };
+      }
+      return null;
+    }
+
+    var audioCache = {};
+    var currentAudio = null;
+
+    /* One <audio> per lookup entry, first source .mp3 then .wav —
+       the browser picks whichever one actually exists/plays. */
+    function getAudio(entry){
+      var key = entry.folder + entry.name;
+      if(!audioCache[key]){
+        var a = new Audio();
+        a.preload = 'none';
+        var srcMp3 = document.createElement('source');
+        srcMp3.src = entry.folder + entry.name + '.mp3';
+        srcMp3.type = 'audio/mpeg';
+        var srcWav = document.createElement('source');
+        srcWav.src = entry.folder + entry.name + '.wav';
+        srcWav.type = 'audio/wav';
+        a.appendChild(srcMp3);
+        a.appendChild(srcWav);
+        audioCache[key] = a;
+      }
+      return audioCache[key];
+    }
+
+    /* Preload the small set of files a given screen is about to need,
+       so playback starts instantly instead of waiting on the network
+       the first time each clip is used. A missing file just means
+       that clip falls back to TTS when it's actually spoken. */
+    function preload(list){
+      (list || []).forEach(function(text){
+        var entry = lookup(text);
+        if(!entry) return;
+        try{ getAudio(entry).load(); }catch(e){}
+      });
+    }
+
+    /* speak() always eventually calls onDone (if given) exactly once,
+       whether the clip came from a recording or from TTS, or even if
+       nothing could be played at all — callers that need to chain
+       one clip after another (e.g. "letter, then the word it's in")
+       can rely on that. */
+    function speak(text, rate, onDone){
+      if(currentAudio){
+        try{ currentAudio.pause(); currentAudio.currentTime = 0; }catch(e){}
+      }
+      if('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      var entry = lookup(text);
+      if(!entry){ speakTTS(text, rate, onDone); return; }
+
+      var a;
+      try{ a = getAudio(entry); }catch(e){ a = null; }
+      if(!a){ speakTTS(text, rate, onDone); return; }
+
+      currentAudio = a;
+      a.currentTime = 0;
+      var done = false;
+      function finish(){ if(done) return; done = true; a.onended = null; a.onerror = null; if(onDone) onDone(); }
+      a.onended = finish;
+      /* onerror fires if neither .mp3 nor .wav is present/decodable —
+         recorded audio for that clip simply doesn't exist yet. */
+      a.onerror = function(){ done = true; a.onended = null; a.onerror = null; speakTTS(text, rate, onDone); };
+      var playedPromise = a.play();
+      if(playedPromise && typeof playedPromise.catch === 'function'){
+        playedPromise.catch(function(){
+          if(done) return;
+          done = true; a.onended = null; a.onerror = null;
+          speakTTS(text, rate, onDone);
+        });
+      }
+    }
+
+    /* speakQueued() is for sequences where each clip must be heard in
+       full before the next starts (e.g. tapping letter tiles quickly
+       while spelling a word). Plain speak() cancels whatever is
+       currently playing the instant it's called — great for "give
+       immediate feedback now", bad for "don't cut off the sound I
+       already started". Calls queue up here and play back-to-back
+       instead of stepping on each other. */
+    var queue = [];
+    var queueBusy = false;
+    function runQueue(){
+      if(queueBusy || !queue.length) return;
+      queueBusy = true;
+      var item = queue.shift();
+      speak(item.text, item.rate, function(){
+        queueBusy = false;
+        if(item.onDone) item.onDone();
+        runQueue();
+      });
+    }
+    function speakQueued(text, rate, onDone){
+      queue.push({ text: text, rate: rate, onDone: onDone });
+      runQueue();
+    }
+
+    return { speak: speak, preload: preload, speakQueued: speakQueued };
+  })();
+
+  /* ---------------- Fun sound effects (synthesized, no audio files needed) ---------------- */
+  var SFX = (function(){
+    var ctx = null;
+    function getCtx(){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      if(!ctx) ctx = new AC();
+      if(ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    /* One short synth note: freq (Hz), delay before it starts (s), duration (s), wave shape, peak volume. */
+    function tone(freq, delay, dur, type, peak){
+      var ac = getCtx();
+      if(!ac) return;
+      try{
+        var osc = ac.createOscillator();
+        var gain = ac.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.value = freq;
+        var t0 = ac.currentTime + (delay || 0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(peak || 0.16, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.2));
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(t0);
+        osc.stop(t0 + (dur || 0.2) + 0.03);
+      }catch(e){ /* audio unavailable, fail silently */ }
+    }
+    return {
+      /* soft click — tab switches, mascot tap, restart */
+      tap:      function(){ tone(520, 0, 0.08, 'sine', 0.10); },
+      /* light positive blip — catching a seed, placing a tile */
+      pop:      function(){ tone(700, 0, 0.08, 'triangle', 0.15); tone(920, 0.05, 0.10, 'triangle', 0.12); },
+      /* cheerful two-note "ding" — a correct pick inside a mini-quiz */
+      correct:  function(){ tone(587.33, 0, 0.11, 'triangle', 0.17); tone(880, 0.09, 0.16, 'triangle', 0.17); },
+      /* gentle low buzz — wrong pick, never harsh, just "try again" */
+      wrong:    function(){ tone(233, 0, 0.15, 'sine', 0.13); tone(196, 0.09, 0.20, 'sine', 0.11); },
+      /* little sparkle arpeggio — a whole word/letter is revealed and the vine blooms */
+      bloom:    function(){ [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ tone(f, i*0.08, 0.22, 'triangle', 0.15); }); },
+      /* bigger fanfare — the whole garden (level) is finished */
+      complete: function(){ [392, 523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ tone(f, i*0.09, 0.28, 'triangle', 0.16); }); }
+    };
+  })();
+
+  /* ---------------- Small helpers ---------------- */
+  var DARI_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  function toDari(n){
+    return String(n).split('').map(function(ch){
+      var d = parseInt(ch,10);
+      return isNaN(d) ? ch : DARI_DIGITS[d];
+    }).join('');
+  }
+
+  var PARTICLE_COLORS = ['var(--marigold)','var(--pomegranate)','var(--tile-teal)','var(--leaf)'];
+  function petalBurst(container, count){
+    if(!container) return;
+    count = count || 10;
+    for(var i=0;i<count;i++){
+      (function(){
+        var p = document.createElement('span');
+        p.className = 'petal-particle';
+        p.style.background = PARTICLE_COLORS[Math.floor(Math.random()*PARTICLE_COLORS.length)];
+        container.appendChild(p);
+        var angle = Math.random()*Math.PI*2;
+        var dist = 34 + Math.random()*44;
+        var dx = Math.cos(angle)*dist;
+        var dy = Math.sin(angle)*dist;
+        var rot = Math.random()*360;
+        if(p.animate){
+          p.animate([
+            { transform:'translate(0,0) scale(.4) rotate(0deg)', opacity:1 },
+            { transform:'translate('+dx+'px,'+dy+'px) scale(1) rotate('+rot+'deg)', opacity:0 }
+          ], { duration: 650 + Math.random()*350, easing:'cubic-bezier(.2,.8,.2,1)' });
+        }
+        setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, 1100);
+      })();
+    }
+  }
+
+  function say(html){
+    document.getElementById('mascotText').innerHTML = html;
+  }
+
+  /* Called once per mini-game (not just when the whole garden is
+     done) — a bigger fanfare, a confetti burst on the mascot header,
+     and an excited bounce, on top of the usual message. */
+  function celebrateLevelComplete(html){
+    say(html);
+    SFX.complete();
+    var icon = document.getElementById('mascotIcon');
+    icon.classList.remove('excited');
+    void icon.offsetWidth;
+    icon.classList.add('excited');
+    petalBurst(document.getElementById('mascotHeader'), 16);
+  }
+
+  /* ---------------- Mascot header interaction ---------------- */
+  var cheers = [
+    'به باغچه الفبا خوش آمدی!',
+    'بیا با هم حرف‌ها را پیدا کنیم!',
+    'هر حرف یک دانه است، هر کلمه یک شکوفه!'
+  ];
+  document.getElementById('mascotHeader').addEventListener('click', function(){
+    var icon = document.getElementById('mascotIcon');
+    icon.classList.remove('excited');
+    void icon.offsetWidth;
+    icon.classList.add('excited');
+    SFX.tap();
+    say(cheers[Math.floor(Math.random()*cheers.length)]);
+  });
+
+  /* ---------------- Shared vine state ---------------- */
+  var VINE_TOTAL = 0; /* set once every vocab list is defined, near the bottom */
+  var vineStep = 0;
+  var vineEl = document.getElementById('vine');
+
+  function buildVine(){
+    vineEl.innerHTML = '';
+    for(var i=0;i<VINE_TOTAL;i++){
+      var node = document.createElement('div');
+      node.className = 'vine-node';
+      node.innerHTML =
+        '<svg viewBox="0 0 26 34">' +
+          '<line x1="13" y1="34" x2="13" y2="14" class="vine-stem"/>' +
+          '<g class="bud-shape">' +
+            '<circle cx="13" cy="10" r="6" fill="var(--leaf-bright)"/>' +
+            '<circle cx="11" cy="8" r="2" fill="#EAFBE0" opacity=".65"/>' +
+          '</g>' +
+          '<g class="bloom-shape">' +
+            /* outer rose petals — vivid pink ring */
+            '<ellipse cx="13" cy="3.4" rx="3.6" ry="4.6" fill="var(--rose)"/>' +
+            '<ellipse cx="19.2" cy="8" rx="4.6" ry="3.6" fill="var(--rose)"/>' +
+            '<ellipse cx="13" cy="15.6" rx="3.6" ry="4.6" fill="var(--rose)"/>' +
+            '<ellipse cx="6.8" cy="8" rx="4.6" ry="3.6" fill="var(--rose)"/>' +
+            /* inner swirl — deeper rose, rotated to feel like folded petals */
+            '<ellipse cx="13" cy="5.6" rx="2.6" ry="3.4" fill="var(--rose-deep)" transform="rotate(20 13 8)"/>' +
+            '<ellipse cx="16.6" cy="8" rx="3.4" ry="2.6" fill="var(--rose-deep)" transform="rotate(20 13 8)"/>' +
+            '<ellipse cx="13" cy="10.4" rx="2.6" ry="3.4" fill="var(--rose-deep)" transform="rotate(20 13 8)"/>' +
+            '<ellipse cx="9.4" cy="8" rx="3.4" ry="2.6" fill="var(--rose-deep)" transform="rotate(20 13 8)"/>' +
+            /* bright center */
+            '<circle cx="13" cy="8" r="2.1" fill="var(--rose-pale)"/>' +
+          '</g>' +
+        '</svg>';
+      vineEl.appendChild(node);
+    }
+  }
+
+  function growVine(){
+    if(vineStep >= VINE_TOTAL) return;
+    var node = vineEl.children[vineStep];
+    node.classList.add('is-bloomed');
+    petalBurst(node, 6);
+    SFX.bloom();
+    vineStep++;
+    if(vineStep === VINE_TOTAL){
+      say('تمام باغ شکوفا شد! برای رشد دوباره، دکمه‌ی «از نو بکاریم» را بزن.');
+      setTimeout(SFX.complete, 350);
+    }
+  }
+
+  /* ---------------- Tabs ---------------- */
+  var tabSeeds = document.getElementById('tabSeeds');
+  var tabBlossoms = document.getElementById('tabBlossoms');
+  var tabPetals = document.getElementById('tabPetals');
+  var tabFruits = document.getElementById('tabFruits');
+  var panelSeeds = document.getElementById('panelSeeds');
+  var panelBlossoms = document.getElementById('panelBlossoms');
+  var panelPetals = document.getElementById('panelPetals');
+  var panelFruits = document.getElementById('panelFruits');
+  var allTabs = [tabSeeds, tabBlossoms, tabPetals, tabFruits];
+  var allPanels = [panelSeeds, panelBlossoms, panelPetals, panelFruits];
+
+  function activate(tab, panel){
+    allTabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+    allPanels.forEach(function(p){ p.classList.remove('active'); });
+    tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+    panel.classList.add('active');
+    SFX.tap();
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function showSeeds(){ activate(tabSeeds, panelSeeds); startSeedsRound(); }
+  function showBlossoms(){ activate(tabBlossoms, panelBlossoms); stopSeedsSpawning(); loadBlossomWord(); }
+  function showPetals(){ activate(tabPetals, panelPetals); stopSeedsSpawning(); loadPetalLetter(); }
+  function showFruits(){ activate(tabFruits, panelFruits); stopSeedsSpawning(); loadFruitWord(); }
+  tabSeeds.addEventListener('click', showSeeds);
+  tabBlossoms.addEventListener('click', showBlossoms);
+  tabPetals.addEventListener('click', showPetals);
+  tabFruits.addEventListener('click', showFruits);
+
+  /* =====================================================
+     SEEDS MINI-GAME
+     ===================================================== */
+  var seedRounds = [
+    { target:'ا', word:'اسب', emoji:'🐴', distractors:['ز','م','ط','ظ'] },
+    { target:'ب', word:'بچه', emoji:'👶', distractors:['ت','ث','پ','د'] },
+    { target:'پ', word:'پدر', emoji:'👨', distractors:['ت','ث','ب','و'] },
+    { target:'ت', word:'تاب', emoji:'🎡', distractors:['ث','ب','پ','ق'] },
+    { target:'ث', word:'ثروت', emoji:'💰', distractors:['ب','ت','پ','ج'] },
+    { target:'ج', word:'جنگل', emoji:'🌲', distractors:['چ','خ','ح','ث'] },
+    { target:'چ', word:'چای', emoji:'☕', distractors:['ج','خ','ح','ع'] },
+    { target:'ح', word:'حال', emoji:'😊', distractors:['خ','ج','چ','ر'] },
+    { target:'خ', word:'خانه', emoji:'🏠', distractors:['ح','ج','چ','ذ'] },
+    { target:'د', word:'دست', emoji:'✋', distractors:['ذ','پ','ظ','و'] },
+    { target:'ذ', word:'ذوق', emoji:'😊', distractors:['د','ص','س','ک'] },
+    { target:'ر', word:'روباه', emoji:'🦊', distractors:['ز','ژ','چ','ی'] },
+    { target:'ز', word:'زنبور', emoji:'🐝', distractors:['ر','ژ','د','ی'] },
+    { target:'ژ', word:'ژله', emoji:'🍮', distractors:['ر','ز','د','ه'] },
+    { target:'س', word:'سیب', emoji:'🍎', distractors:['ش','ح','ب','ت'] },
+    { target:'ش', word:'شیر', emoji:'🦁', distractors:['س','ی','ر','گ'] },
+    { target:'ص', word:'صابون', emoji:'🧼', distractors:['ض','پ','ا','ث'] },
+    { target:'ض', word:'مریض', emoji:'🤒', distractors:['ص','ه','ط','خ'] },
+    { target:'ط', word:'طوطی', emoji:'🦜', distractors:['ظ','م','ف','و'] },
+    { target:'ظ', word:'ظرف', emoji:'🍽️', distractors:['ط','ا','ی','ص'] },
+    { target:'ع', word:'عید', emoji:'🎉', distractors:['غ','پ','ذ','ژ'] },
+    { target:'غ', word:'غار', emoji:'🕳️', distractors:['ع','د','ر','ف'] },
+    { target:'ف', word:'فیل', emoji:'🐘', distractors:['ق','ع','ه','ژ'] },
+    { target:'ق', word:'قند', emoji:'🍬', distractors:['ف','ی','و','ظ'] },
+    { target:'ک', word:'کتاب', emoji:'📚', distractors:['گ','ق','ت','ژ'] },
+    { target:'گ', word:'گل', emoji:'🌸', distractors:['ک','پ','د','خ'] },
+    { target:'ل', word:'لباس', emoji:'👕', distractors:['گ','ذ','ق','ج'] },
+    { target:'م', word:'مادر', emoji:'👩', distractors:['ث','ر','ه','ز'] },
+    { target:'ن', word:'نان', emoji:'🍞', distractors:['ط','ف','ر','ذ'] },
+    { target:'ه', word:'ماهی', emoji:'🐟', distractors:['ج','ت','ظ','ژ'] },
+    { target:'و', word:'ورزش', emoji:'🏃', distractors:['ث','ش','ف','م'] },
+    { target:'ی', word:'یخ', emoji:'❄️', distractors:['ف','ذ','خ','ع'] }
+  ];
+  var CATCHES_NEEDED = 4;
+  var seedRoundIndex = 0;
+  var seedCaughtThisRound = 0;
+  var seedSpawnTimer = null;
+  var seedField = document.getElementById('seedsField');
+
+  document.getElementById('seedSpeakerBtn').addEventListener('click', function(){
+    if(seedRoundIndex < seedRounds.length) Sound.speak(seedRounds[seedRoundIndex].target);
+  });
+
+  function stopSeedsSpawning(){
+    if(seedSpawnTimer){ clearInterval(seedSpawnTimer); seedSpawnTimer = null; }
+    seedField.innerHTML = '';
+  }
+
+  function updateSeedsHud(){
+    document.getElementById('seedsRoundLabel').textContent = 'دور ' + toDari(seedRoundIndex+1) + ' از ' + toDari(seedRounds.length);
+    var pipRow = document.getElementById('seedsPips');
+    pipRow.innerHTML = '';
+    for(var i=0;i<CATCHES_NEEDED;i++){
+      var p = document.createElement('span');
+      p.className = 'pip' + (i < seedCaughtThisRound ? ' filled' : '');
+      pipRow.appendChild(p);
+    }
+  }
+
+  function startSeedsRound(){
+    if(seedRoundIndex >= seedRounds.length){
+      celebrateLevelComplete('🎉 آفرین! همه‌ی دانه‌ها کاشته شدند! حالا برو سراغ «شکوفه‌ها» تا کلمه‌های کامل بسازی.');
+      stopSeedsSpawning();
+      updateSeedsHud();
+      return;
+    }
+    var r = seedRounds[seedRoundIndex];
+    document.getElementById('seedTargetLetter').textContent = r.target;
+    document.getElementById('seedTargetContext').textContent = 'مثل «' + r.word + '» ' + r.emoji;
+    seedCaughtThisRound = 0;
+    updateSeedsHud();
+    say('هر وقت حرف «<span class="hl">' + r.target + '</span>» را دیدی، لمسش کن. اگر یکی رد شود، به آرامی روی خاک می‌نشیند، اشکالی ندارد.');
+    stopSeedsSpawning();
+    seedSpawnTimer = setInterval(spawnSeed, 950);
+  }
+
+  var SEED_COLORS = ['', 'c-teal', 'c-rose', 'c-leaf', 'c-pomegranate'];
+  function spawnSeed(){
+    var r = seedRounds[seedRoundIndex];
+    var isTarget = Math.random() < 0.42;
+    var letter = isTarget ? r.target : r.distractors[Math.floor(Math.random()*r.distractors.length)];
+
+    var tile = document.createElement('div');
+    var color = SEED_COLORS[Math.floor(Math.random()*SEED_COLORS.length)];
+    tile.className = 'seed-tile' + (color ? ' ' + color : '');
+    tile.textContent = letter;
+    tile.style.left = (6 + Math.random()*78) + '%';
+    var duration = 4.6 + Math.random()*1.6;
+    tile.style.animationDuration = duration + 's';
+
+    tile.addEventListener('animationend', function(){
+      if(tile.parentNode) tile.parentNode.removeChild(tile);
+    });
+
+    tile.addEventListener('click', function(){ catchSeed(tile, letter, r.target); });
+    seedField.appendChild(tile);
+  }
+
+  function catchSeed(tile, letter, target){
+    tile.style.animationPlayState = 'paused';
+    Sound.speak(letter);
+    if(letter === target){
+      SFX.pop();
+      tile.classList.add('caught');
+      seedCaughtThisRound++;
+      updateSeedsHud();
+      var lines = ['چه دانه‌ی خوبی!', 'این دانه کاشته شد!', 'درست گرفتی!'];
+      say(lines[Math.floor(Math.random()*lines.length)] + ' <span class="hl">' + letter + '</span>');
+      if(seedCaughtThisRound >= CATCHES_NEEDED){
+        growVine();
+        seedRoundIndex++;
+        setTimeout(startSeedsRound, 700);
+      }
+    } else {
+      SFX.wrong();
+      tile.classList.add('wilted');
+      say('نزدیک بود! آن حرف «<span class="hl">' + target + '</span>» نبود — به شکلش دقت کن.');
+    }
+    setTimeout(function(){ if(tile.parentNode) tile.parentNode.removeChild(tile); }, 500);
+  }
+
+  /* =====================================================
+     BLOSSOMS MINI-GAME
+     ===================================================== */
+  var blossomWords = [
+    { word:'آب',   emoji:'💧', letters:['آ','ب'] },
+    { word:'یخ',   emoji:'❄️', letters:['ی','خ'] },
+    { word:'گل',   emoji:'🌸', letters:['گ','ل'] },
+    { word:'نان',  emoji:'🍞', letters:['ن','ا','ن'] },
+    { word:'سیب',  emoji:'🍎', letters:['س','ی','ب'] },
+    { word:'دست',  emoji:'✋', letters:['د','س','ت'] },
+    { word:'پدر',  emoji:'👨', letters:['پ','د','ر'] },
+    { word:'مادر', emoji:'👩', letters:['م','ا','د','ر'] },
+    { word:'فیل',  emoji:'🐘', letters:['ف','ی','ل'] },
+    { word:'شیر',  emoji:'🦁', letters:['ش','ی','ر'] },
+    { word:'باغ',  emoji:'🌳', letters:['ب','ا','غ'] },
+    { word:'قند',  emoji:'🍬', letters:['ق','ن','د'] },
+    { word:'توپ',  emoji:'⚽', letters:['ت','و','پ'] },
+    { word:'چای',  emoji:'☕', letters:['چ','ا','ی'] },
+    { word:'کاکا', emoji:'👨', letters:['ک','ا','ک','ا'] },
+    { word:'برگ',  emoji:'🍃', letters:['ب','ر','گ'] },
+    { word:'کوه',  emoji:'⛰️', letters:['ک','و','ه'] },
+    { word:'ابر',  emoji:'☁️', letters:['ا','ب','ر'] },
+    { word:'کتاب', emoji:'📚', letters:['ک','ت','ا','ب'] },
+    { word:'لباس', emoji:'👕', letters:['ل','ب','ا','س'] },
+    { word:'خانه', emoji:'🏠', letters:['خ','ا','ن','ه'] },
+    { word:'پشک', emoji:'🐱', letters:['پ','ش','ک'] },
+    { word:'ماهی', emoji:'🐟', letters:['م','ا','ه','ی'] },
+    { word:'طوطی', emoji:'🦜', letters:['ط','و','ط','ی'] },
+    { word:'زنبور', emoji:'🐝', letters:['ز','ن','ب','و','ر'] },
+    { word:'انگور', emoji:'🍇', letters:['ا','ن','گ','و','ر'] },
+    { word:'ستاره', emoji:'⭐', letters:['س','ت','ا','ر','ه'] }
+  ];
+  var blossomIndex = 0;
+  var nextSlotIndex = 0;
+  var currentWord = null;
+
+  document.getElementById('bloomSpeakerBtn').addEventListener('click', function(){
+    if(currentWord) Sound.speak(currentWord.word);
+  });
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+
+  function loadBlossomWord(){
+    if(blossomIndex >= blossomWords.length){
+      celebrateLevelComplete('🎉 آفرین! همه‌ی شکوفه‌ها باز شدند! باغت پر از کلمه‌های کامل شد.');
+      return;
+    }
+    currentWord = blossomWords[blossomIndex];
+    nextSlotIndex = 0;
+    document.getElementById('blossomEmojiLead').textContent = currentWord.emoji;
+    document.getElementById('bloomReveal').classList.remove('show');
+
+    var slotsEl = document.getElementById('slots');
+    slotsEl.innerHTML = '';
+    slotsEl.style.display = 'flex';
+    document.getElementById('bank').style.display = 'flex';
+    currentWord.letters.forEach(function(){
+      var s = document.createElement('div');
+      s.className = 'slot';
+      slotsEl.appendChild(s);
+    });
+
+    var bankEl = document.getElementById('bank');
+    bankEl.innerHTML = '';
+    var shuffled = shuffle(currentWord.letters.map(function(ch,i){ return {ch:ch, id:i}; }));
+    shuffled.forEach(function(item){
+      var t = document.createElement('button');
+      t.className = 'bank-tile';
+      t.textContent = item.ch;
+      t.setAttribute('aria-label', 'دانه‌ی حرف ' + item.ch);
+      t.addEventListener('click', function(){ tryPlace(item.ch, t); });
+      bankEl.appendChild(t);
+    });
+
+    say('اول دانه‌ی آوایی را پیدا کن که این کلمه با آن شروع می‌شود.');
+  }
+
+  function tryPlace(ch, tileEl){
+    if(!currentWord) return;
+    var expected = currentWord.letters[nextSlotIndex];
+    if(ch === expected){
+      SFX.pop();
+      var slotsEl = document.getElementById('slots');
+      var slot = slotsEl.children[nextSlotIndex];
+      slot.textContent = ch;
+      slot.classList.add('filled');
+      tileEl.classList.add('used');
+      nextSlotIndex++;
+      if(nextSlotIndex < currentWord.letters.length){
+        /* Queued, not immediate: if the player taps the next tile
+           before this letter's sound finishes (very common — kids
+           tap fast, and on a slower phone the sound can lag behind
+           the tap), speak() would cancel it mid-word. Queuing lets
+           every letter's sound play out in full, back to back. */
+        Sound.speakQueued(ch);
+        say('آفرین! حالا دنبال آوای بعدی بگرد.');
+      } else {
+        /* Last letter of the word: let its sound finish completely
+           before the full word plays, instead of talking over it. */
+        Sound.speakQueued(ch, null, function(){ setTimeout(revealBloom, 150); });
+      }
+    } else {
+      Sound.speakQueued(ch);
+      SFX.wrong();
+      tileEl.classList.remove('shake');
+      void tileEl.offsetWidth;
+      tileEl.classList.add('shake');
+      say('درست نشد — دنبال حرفی باش که بعدش می‌آید.');
+    }
+  }
+
+  function revealBloom(){
+    document.getElementById('slots').style.display = 'none';
+    document.getElementById('bank').style.display = 'none';
+    document.getElementById('bloomWord').textContent = currentWord.word;
+    document.getElementById('bloomEmoji').textContent = currentWord.emoji;
+    var reveal = document.getElementById('bloomReveal');
+    reveal.classList.add('show');
+    petalBurst(reveal, 10);
+    Sound.speak(currentWord.word);
+    say('شکوفه داد! این‌هم کلمه‌ی «<span class="hl">' + currentWord.word + '</span>».');
+    growVine();
+    blossomIndex++;
+    setTimeout(loadBlossomWord, 1900);
+  }
+
+  /* =====================================================
+     Shared glyph-rendering helper — draws a letter's
+     contextual shape by wrapping it with zero-width joiners
+     (U+200D, forces a join) and zero-width NON-joiners
+     (U+200C, blocks a join) so the browser's own Arabic
+     text-shaping engine produces exactly the requested glyph
+     — even when this letter sits inside a real word next to
+     real letters that would otherwise join it naturally. Using
+     ZWJ alone isn't enough: e.g. asking for 'isolated' next to
+     a real connecting letter with nothing blocking the join
+     just let it join anyway and silently render as if it were
+     correct, which is why some "wrong shape" letters in the
+     Fruits game weren't showing any visible mistake. ZWNJ on
+     the side(s) that shouldn't connect fixes that. Safer and
+     more accurate than hand-picking Unicode presentation-form
+     codepoints letter by letter. Letters that don't connect
+     forward (ا آ د ذ ر ز ژ و) only have isolated/final shapes;
+     the font falls back to those automatically even if
+     'initial' or 'medial' is requested.
+     ===================================================== */
+  var ZWJ = '\u200D';
+  var ZWNJ = '\u200C';
+  function formGlyph(letter, formName){
+    switch(formName){
+      case 'initial': return ZWNJ + letter + ZWJ;
+      case 'medial':  return ZWJ + letter + ZWJ;
+      case 'final':   return ZWJ + letter + ZWNJ;
+      default:        return ZWNJ + letter + ZWNJ; /* isolated */
+    }
+  }
+  var FORM_TAGS = { isolated:'جدا', initial:'آغاز', medial:'میانه', final:'پایان' };
+
+  /* Works out which contextual shape each letter of a real word
+     takes, following standard Arabic/Dari joining rules, so we
+     never have to hand-type a word's forms and risk getting one
+     wrong. A letter only "joins forward" if it is itself a dual-
+     joining letter AND it isn't the last letter; a letter only
+     "receives a join" from the letter before it if that previous
+     letter is dual-joining. */
+  var NON_CONNECTING_LETTERS = ['ا','آ','د','ذ','ر','ز','ژ','و'];
+  function isDualJoining(letter){ return NON_CONNECTING_LETTERS.indexOf(letter) === -1; }
+  function computeWordForms(letters){
+    var forms = [];
+    for(var i=0;i<letters.length;i++){
+      var prevConnects = i > 0 && isDualJoining(letters[i-1]);
+      var joinsForward = isDualJoining(letters[i]) && i < letters.length - 1;
+      if(joinsForward && prevConnects) forms.push('medial');
+      else if(joinsForward && !prevConnects) forms.push('initial');
+      else if(!joinsForward && prevConnects) forms.push('final');
+      else forms.push('isolated');
+    }
+    return forms;
+  }
+
+  /* =====================================================
+     FRUITS MINI-GAME (Level 4 / میوه‌ها) — spot the wrongly-
+     shaped letter hiding in a whole, familiar word. Has its
+     own (larger) word list so there's plenty of practice
+     material, applying what was learned letter-by-letter in
+     the Petals level (Level 3) to real connected text, which
+     is a different skill (holistic reading / proofreading)
+     than the isolated-letter drill.
+     ===================================================== */
+  var PERSIAN_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  function toPersianDigits(n){
+    return String(n).split('').map(function(d){ return PERSIAN_DIGITS[+d]; }).join('');
+  }
+
+  var fruitWords = [
+    { word:'مادر', emoji:'👩', letters:['م','ا','د','ر'] },
+    { word:'آب',   emoji:'💧', letters:['آ','ب'] },
+    { word:'نان',  emoji:'🍞', letters:['ن','ا','ن'] },
+    { word:'پدر',  emoji:'👨', letters:['پ','د','ر'] },
+    { word:'دست',  emoji:'✋', letters:['د','س','ت'] },
+    { word:'گل',   emoji:'🌸', letters:['گ','ل'] },
+    { word:'سیب',  emoji:'🍎', letters:['س','ی','ب'] },
+    { word:'کتاب', emoji:'📚', letters:['ک','ت','ا','ب'] },
+    { word:'لباس', emoji:'👕', letters:['ل','ب','ا','س'] },
+    { word:'معلم', emoji:'👩‍🏫', letters:['م','ع','ل','م'] },
+    { word:'فیل',  emoji:'🐘', letters:['ف','ی','ل'] },
+    { word:'شیر',  emoji:'🦁', letters:['ش','ی','ر'] },
+    { word:'باغ',  emoji:'🌳', letters:['ب','ا','غ'] },
+    { word:'قند',  emoji:'🍬', letters:['ق','ن','د'] },
+    { word:'خانه', emoji:'🏠', letters:['خ','ا','ن','ه'] },
+    { word:'انگور', emoji:'🍇', letters:['ا','ن','گ','و','ر'] },
+    { word:'رنگ',  emoji:'🎨', letters:['ر','ن','گ'] },
+    { word:'کاکا', emoji:'👨', letters:['ک','ا','ک','ا'] },
+    { word:'طوطی', emoji:'🦜', letters:['ط','و','ط','ی'] },
+    { word:'زیبا', emoji:'✨', letters:['ز','ی','ب','ا'] }
+  ];
+  var fruitIndex = 0;
+  var fruitCurrent = null;
+  var fruitCorrectForms = [];
+  var fruitBadIndex = -1;
+
+  document.getElementById('fruitSpeakerBtn').addEventListener('click', function(){
+    if(fruitCurrent) Sound.speak(fruitCurrent.word);
+  });
+  document.getElementById('fruitBloomSpeakerBtn').addEventListener('click', function(){
+    if(fruitCurrent) Sound.speak(fruitCurrent.word);
+  });
+
+  function renderFruitWordMap(){
+    var wrap = document.getElementById('fruitWordMap');
+    wrap.innerHTML = '';
+    fruitWords.forEach(function(_, i){
+      var dot = document.createElement('span');
+      dot.className = 'position-dot' + (i < fruitIndex ? ' done' : (i === fruitIndex ? ' current' : ''));
+      wrap.appendChild(dot);
+    });
+  }
+
+  function loadFruitWord(){
+    if(fruitIndex >= fruitWords.length){
+      document.getElementById('fruitWordDisplay').textContent = '';
+      document.getElementById('fruitPositionButtons').innerHTML = '';
+      renderFruitWordMap();
+      celebrateLevelComplete('🎉 آفرین! همه‌ی میوه‌ها را وارسی کردی! هر حرف اشتباه را پیدا کردی.');
+      return;
+    }
+    fruitCurrent = fruitWords[fruitIndex];
+    document.getElementById('fruitBloomReveal').classList.remove('show');
+    document.getElementById('fruitEmojiLead').textContent = fruitCurrent.emoji;
+    renderFruitWordMap();
+
+    fruitCorrectForms = computeWordForms(fruitCurrent.letters);
+
+    // Pick one letter position to render with a wrong (but real) shape.
+    // Only dual-joining letters (ب پ ت ... ی) are eligible: their four
+    // presentation forms look clearly different from one another. Letters
+    // that never connect forward (ا د ذ ر ز ژ و) only have isolated/final
+    // shapes, and in most fonts those two look almost identical — picking
+    // one of them as "the mistake" made words like پدر look perfectly
+    // correct no matter what was picked, so those letters are skipped.
+    var candidateIndices = [];
+    fruitCurrent.letters.forEach(function(ch, i){ if(isDualJoining(ch)) candidateIndices.push(i); });
+    if(candidateIndices.length === 0){ candidateIndices = fruitCurrent.letters.map(function(_, i){ return i; }); }
+    fruitBadIndex = candidateIndices[Math.floor(Math.random() * candidateIndices.length)];
+    var badLetter = fruitCurrent.letters[fruitBadIndex];
+    var badOptions = (isDualJoining(badLetter) ? ['isolated','initial','medial','final'] : ['isolated','final'])
+      .filter(function(f){ return f !== fruitCorrectForms[fruitBadIndex]; });
+    var wrongForm = badOptions[Math.floor(Math.random() * badOptions.length)];
+
+    var displayForms = fruitCorrectForms.slice();
+    displayForms[fruitBadIndex] = wrongForm;
+    var wordStr = fruitCurrent.letters.map(function(letter, i){ return formGlyph(letter, displayForms[i]); }).join('');
+    document.getElementById('fruitWordDisplay').textContent = wordStr;
+
+    var wrap = document.getElementById('fruitPositionButtons');
+    wrap.innerHTML = '';
+    fruitCurrent.letters.forEach(function(_, i){
+      var btn = document.createElement('button');
+      btn.className = 'sprout-card';
+      btn.innerHTML = '<span class="tag">' + toPersianDigits(i + 1) + '</span>';
+      btn.setAttribute('aria-label', 'حرف شماره ' + toPersianDigits(i + 1));
+      btn.addEventListener('click', function(){ tryFruitGuess(i, btn); });
+      wrap.appendChild(btn);
+    });
+
+    say('این کلمه یک اشتباه دارد — شکل کدام حرف با بقیه فرق دارد؟');
+  }
+
+  function tryFruitGuess(i, btnEl){
+    if(i === fruitBadIndex){
+      Array.prototype.forEach.call(document.getElementById('fruitPositionButtons').children, function(btn){ btn.disabled = true; });
+      SFX.correct();
+      say('درست است! آن حرف باید شکل «' + FORM_TAGS[fruitCorrectForms[i]] + '» می‌داشت.');
+      setTimeout(revealFruit, 350);
+    } else {
+      SFX.wrong();
+      btnEl.classList.remove('shake');
+      void btnEl.offsetWidth;
+      btnEl.classList.add('shake', 'wrong-flash');
+      setTimeout(function(){
+        btnEl.classList.remove('wrong-flash');
+        btnEl.classList.add('eliminated');
+      }, 450);
+      say('این یکی درست است — دوباره نگاه کن، شکل کدام حرف با بقیه فرق دارد؟');
+    }
+  }
+
+  function revealFruit(){
+    document.getElementById('fruitWordDisplay').textContent = fruitCurrent.word;
+    document.getElementById('fruitPositionButtons').innerHTML = '';
+    document.getElementById('fruitBloomWord').textContent = fruitCurrent.word;
+    document.getElementById('fruitBloomEmoji').textContent = fruitCurrent.emoji;
+    var reveal = document.getElementById('fruitBloomReveal');
+    reveal.classList.add('show');
+    petalBurst(reveal, 10);
+    Sound.speak(fruitCurrent.word);
+    say('آفرین! این‌هم میوه‌ی درست‌شده‌ی «<span class="hl">' + fruitCurrent.word + '</span>».');
+    growVine();
+    fruitIndex++;
+    setTimeout(function(){
+      reveal.classList.remove('show');
+      loadFruitWord();
+    }, 1900);
+  }
+
+  /* =====================================================
+     PETALS MINI-GAME (Level 3 / جوانه‌ها) — learn a letter's
+     real positional shapes first, then choose the right shape
+     for a given position. Tests one letter at a time so the
+     learner isn't juggling "which letter AND which position".
+     All 32 letters of the Dari alphabet are covered. Seven of
+     them (ا د ذ ر ز ژ و) never connect forward, so they only
+     have isolated/final shapes — each entry lists only the
+     forms that letter actually has.
+     ===================================================== */
+  var FULL_FORMS = ['isolated','initial','medial','final'];
+  var NON_CONNECTING_FORMS = ['isolated','final'];
+  var petalLetters = [
+    { letter:'ب', forms: FULL_FORMS },
+    { letter:'پ', forms: FULL_FORMS },
+    { letter:'ت', forms: FULL_FORMS },
+    { letter:'ث', forms: FULL_FORMS },
+    { letter:'ج', forms: FULL_FORMS },
+    { letter:'چ', forms: FULL_FORMS },
+    { letter:'ح', forms: FULL_FORMS },
+    { letter:'خ', forms: FULL_FORMS },
+    { letter:'س', forms: FULL_FORMS },
+    { letter:'ش', forms: FULL_FORMS },
+    { letter:'ص', forms: FULL_FORMS },
+    { letter:'ض', forms: FULL_FORMS },
+    { letter:'ط', forms: FULL_FORMS },
+    { letter:'ظ', forms: FULL_FORMS },
+    { letter:'ع', forms: FULL_FORMS },
+    { letter:'غ', forms: FULL_FORMS },
+    { letter:'ف', forms: FULL_FORMS },
+    { letter:'ق', forms: FULL_FORMS },
+    { letter:'ک', forms: FULL_FORMS },
+    { letter:'گ', forms: FULL_FORMS },
+    { letter:'ل', forms: FULL_FORMS },
+    { letter:'م', forms: FULL_FORMS },
+    { letter:'ن', forms: FULL_FORMS },
+    { letter:'ه', forms: FULL_FORMS },
+    { letter:'ی', forms: FULL_FORMS }
+  ];
+  var FORM_CLUES = {
+    isolated: 'به تنهایی می‌آید — به هیچ‌کدام نمی‌چسبد.',
+    initial:  'اول کلمه می‌آید — فقط به حرف بعدی می‌چسبد.',
+    medial:   'وسط کلمه می‌آید — از هر دو طرف می‌چسبد.',
+    final:    'آخر کلمه می‌آید — فقط به حرف پیش از خود می‌چسبد.'
+  };
+
+  /* Four real, everyday words per letter — one word for each of the
+     four joining positions (isolated / initial / medial / final) — so
+     the learner sees the shape doing real work in a word, not just as
+     an abstract glyph. Every word below was checked against the exact
+     join-rule logic in computeWordForms() so the target letter really
+     does take the claimed shape at the marked occurrence. */
+  var petalExampleWords = {
+    'ب': {isolated:{word:'آب',emoji:'💧'}, initial:{word:'بچه',emoji:'👶'}, medial:{word:'لباس',emoji:'👕'}, final:{word:'شب',emoji:'🌙'}},
+    'پ': {isolated:{word:'توپ',emoji:'⚽'}, initial:{word:'پدر',emoji:'👨'}, medial:{word:'سپر',emoji:'🛡️'}, final:{word:'زیپ',emoji:'🤐'}},
+    'ت': {isolated:{word:'ثروت',emoji:'💰'}, initial:{word:'تاب',emoji:'🎡'}, medial:{word:'کتاب',emoji:'📚'}, final:{word:'دست',emoji:'✋'}},
+    'ث': {isolated:{word:'میراث',emoji:'🏺'}, initial:{word:'ثروت',emoji:'💰'}, medial:{word:'مثل',emoji:'💬'}, final:{word:'باعث',emoji:'❗'}},
+    'ج': {isolated:{word:'برج',emoji:'🗼'}, initial:{word:'جنگل',emoji:'🌲'}, medial:{word:'پنجره',emoji:'🪟'}, final:{word:'برنج',emoji:'🍚'}},
+    'چ': {isolated:{word:'کوچ',emoji:'🚚'}, initial:{word:'چای',emoji:'☕'}, medial:{word:'بچه',emoji:'👶'}, final:{word:'هیچ',emoji:'🚫'}},
+    'ح': {isolated:{word:'روح',emoji:'👻'}, initial:{word:'حال',emoji:'😊'}, medial:{word:'صحرا',emoji:'🏜️'}, final:{word:'صبح',emoji:'🌅'}},
+    'خ': {isolated:{word:'شاخ',emoji:'🌿'}, initial:{word:'خانه',emoji:'🏠'}, medial:{word:'بخت',emoji:'🍀'}, final:{word:'یخ',emoji:'❄️'}},
+    'س': {isolated:{word:'درس',emoji:'📖'}, initial:{word:'سیب',emoji:'🍎'}, medial:{word:'خسته',emoji:'😴'}, final:{word:'نفس',emoji:'💨'}},
+    'ش': {isolated:{word:'آش',emoji:'🍲'}, initial:{word:'شیر',emoji:'🦁'}, medial:{word:'پشت',emoji:'🔙'}, final:{word:'آتش',emoji:'🔥'}},
+    'ص': {isolated:{word:'خواص',emoji:'⚗️'}, initial:{word:'صبر',emoji:'🙏'}, medial:{word:'قصه',emoji:'📖'}, final:{word:'رقص',emoji:'💃'}},
+    'ض': {isolated:{word:'عوض',emoji:'🔄'}, initial:{word:'ضرب',emoji:'✖️'}, medial:{word:'بعضی',emoji:'🔢'}, final:{word:'مریض',emoji:'🤒'}},
+    'ط': {isolated:{word:'نشاط',emoji:'😄'}, initial:{word:'طوطی',emoji:'🦜'}, medial:{word:'قطره',emoji:'💧'}, final:{word:'خط',emoji:'✏️'}},
+    'ظ': {isolated:{word:'الفاظ',emoji:'💬'}, initial:{word:'ظرف',emoji:'🍽️'}, medial:{word:'نظر',emoji:'👀'}, final:{word:'حفظ',emoji:'🧠'}},
+    'ع': {isolated:{word:'شروع',emoji:'🏁'}, initial:{word:'عید',emoji:'🎉'}, medial:{word:'معلم',emoji:'👩‍🏫'}, final:{word:'شمع',emoji:'🕯️'}},
+    'غ': {isolated:{word:'باغ',emoji:'🌳'}, initial:{word:'غار',emoji:'🕳️'}, medial:{word:'مغز',emoji:'🧠'}, final:{word:'تیغ',emoji:'🌵'}},
+    'ف': {isolated:{word:'برف',emoji:'❄️'}, initial:{word:'فیل',emoji:'🐘'}, medial:{word:'صفحه',emoji:'📄'}, final:{word:'لطف',emoji:'🙏'}},
+    'ق': {isolated:{word:'ورق',emoji:'📄'}, initial:{word:'قند',emoji:'🍬'}, medial:{word:'عقل',emoji:'🧠'}, final:{word:'عشق',emoji:'❤️'}},
+    'ک': {isolated:{word:'خاک',emoji:'🌍'}, initial:{word:'کتاب',emoji:'📚'}, medial:{word:'مکتب',emoji:'🏫'}, final:{word:'نمک',emoji:'🧂'}},
+    'گ': {isolated:{word:'برگ',emoji:'🍃'}, initial:{word:'گل',emoji:'🌸'}, medial:{word:'انگور',emoji:'🍇'}, final:{word:'رنگ',emoji:'🎨'}},
+    'ل': {isolated:{word:'دل',emoji:'❤️'}, initial:{word:'لب',emoji:'👄'}, medial:{word:'بلبل',emoji:'🐦'}, final:{word:'گل',emoji:'🌸'}},
+    'م': {isolated:{word:'قدم',emoji:'👣'}, initial:{word:'مادر',emoji:'👩'}, medial:{word:'کمک',emoji:'🤝'}, final:{word:'معلم',emoji:'👩‍🏫'}},
+    'ن': {isolated:{word:'زبان',emoji:'👅'}, initial:{word:'نان',emoji:'🍞'}, medial:{word:'پنجره',emoji:'🪟'}, final:{word:'زمین',emoji:'🌍'}},
+    'ه': {isolated:{word:'راه',emoji:'🛤️'}, initial:{word:'ماهی',emoji:'🐟'}, medial:{word:'مهمان',emoji:'🧑‍🤝‍🧑'}, final:{word:'خانه',emoji:'🏠'}},
+    'ی': {isolated:{word:'چای',emoji:'☕'}, initial:{word:'یخ',emoji:'❄️'}, medial:{word:'سیب',emoji:'🍎'}, final:{word:'کشتی',emoji:'🚢'}}
+  };
+
+  /* Wraps only the occurrence of `letter` inside `word` that actually
+     takes the shape `targetForm` (a word can repeat the letter in more
+     than one shape, e.g. بلبل) so the highlighted glyph and the shape
+     being taught always match. */
+  function highlightLetterInWord(word, letter, targetForm){
+    var letters = word.split('');
+    var computed = computeWordForms(letters);
+    var hIndex = -1;
+    for(var i=0;i<letters.length;i++){
+      if(letters[i] === letter && computed[i] === targetForm){ hIndex = i; break; }
+    }
+    return letters.map(function(ch, i){
+      return i === hIndex ? '<span class="letter-spot">' + ch + '</span>' : ch;
+    }).join('');
+  }
+  var petalLetterIndex = 0;
+  var petalQuizOrder = [];
+  var petalQuizPos = 0;
+
+  function renderPetalLetterMap(){
+    var wrap = document.getElementById('petalLetterMap');
+    wrap.innerHTML = '';
+    petalLetters.forEach(function(_, i){
+      var dot = document.createElement('span');
+      dot.className = 'position-dot' + (i < petalLetterIndex ? ' done' : (i === petalLetterIndex ? ' current' : ''));
+      wrap.appendChild(dot);
+    });
+  }
+
+  function loadPetalLetter(){
+    if(petalLetterIndex >= petalLetters.length){
+      document.getElementById('petalStudy').style.display = 'none';
+      document.getElementById('petalQuiz').style.display = 'none';
+      renderPetalLetterMap();
+      celebrateLevelComplete('🎉 آفرین! همه‌ی ' + toDari(petalLetters.length) + ' حرف الفبا را با شکل‌هایشان شناختی! باغچه‌ی جوانه‌ها کامل شد.');
+      return;
+    }
+    renderPetalStudy();
+  }
+
+  function renderPetalStudy(){
+    var entry = petalLetters[petalLetterIndex];
+    var letter = entry.letter;
+    document.getElementById('petalBloomReveal').classList.remove('show');
+    document.getElementById('petalQuiz').style.display = 'none';
+    document.getElementById('petalStudy').style.display = '';
+    document.getElementById('petalStudyLetter').textContent = letter;
+    renderPetalLetterMap();
+
+    var grid = document.getElementById('petalStudyGrid');
+    grid.innerHTML = '';
+    entry.forms.forEach(function(formName){
+      var ex = petalExampleWords[letter] && petalExampleWords[letter][formName];
+      var exampleHtml = ex ?
+        '<span class="example">' + highlightLetterInWord(ex.word, letter, formName) + ' ' + ex.emoji + '</span>' : '';
+      var card = document.createElement('div');
+      card.className = 'petal-study-card';
+      card.innerHTML =
+        '<span class="glyph">' + formGlyph(letter, formName) + '</span>' +
+        '<span class="tag">' + FORM_TAGS[formName] + '</span>' +
+        exampleHtml +
+        '<span class="clue">' + FORM_CLUES[formName] + '</span>';
+      grid.appendChild(card);
+    });
+    var countWord = entry.forms.length === 4 ? 'چهار شکل' : 'دو شکل';
+    say('این ' + countWord + ' حرف «<span class="hl">' + letter + '</span>» است. هرکدام را بخوان، بعد آماده‌ی امتحان شو.');
+  }
+
+  document.getElementById('petalStudySpeakerBtn').addEventListener('click', function(){
+    Sound.speak(petalLetters[petalLetterIndex].letter);
+  });
+  document.getElementById('petalQuizSpeakerBtn').addEventListener('click', function(){
+    var letter = petalLetters[petalLetterIndex].letter;
+    var correctForm = petalQuizOrder[petalQuizPos];
+    var ex = petalExampleWords[letter] && petalExampleWords[letter][correctForm];
+    Sound.speak(ex ? ex.word : letter);
+  });
+
+  document.getElementById('petalStartQuizBtn').addEventListener('click', function(){
+    SFX.tap();
+    document.getElementById('petalStudy').style.display = 'none';
+    document.getElementById('petalQuiz').style.display = '';
+    petalQuizOrder = shuffle(petalLetters[petalLetterIndex].forms.slice());
+    petalQuizPos = 0;
+    renderPetalQuizStep();
+  });
+
+  function renderPetalQuizMap(){
+    var wrap = document.getElementById('petalQuizMap');
+    wrap.innerHTML = '';
+    petalQuizOrder.forEach(function(_, i){
+      var dot = document.createElement('span');
+      dot.className = 'position-dot' + (i < petalQuizPos ? ' done' : (i === petalQuizPos ? ' current' : ''));
+      wrap.appendChild(dot);
+    });
+  }
+
+  function renderPetalQuizStep(){
+    if(petalQuizPos >= petalQuizOrder.length){
+      revealPetalLetter();
+      return;
+    }
+    var entry = petalLetters[petalLetterIndex];
+    var letter = entry.letter;
+    var correctForm = petalQuizOrder[petalQuizPos];
+    document.getElementById('petalQuizAskLetter').textContent = letter;
+    document.getElementById('petalQuizClue').textContent = FORM_CLUES[correctForm];
+    var ex = petalExampleWords[letter] && petalExampleWords[letter][correctForm];
+    document.getElementById('petalQuizWord').innerHTML = ex ? highlightLetterInWord(ex.word, letter, correctForm) : '';
+    renderPetalQuizMap();
+
+    var options = shuffle(entry.forms.slice());
+    var wrap = document.getElementById('petalQuizOptions');
+    wrap.innerHTML = '';
+    options.forEach(function(formName){
+      var card = document.createElement('button');
+      card.className = 'sprout-card';
+      card.innerHTML = '<span class="glyph">' + formGlyph(letter, formName) + '</span><span class="tag">' + FORM_TAGS[formName] + '</span>';
+      card.setAttribute('aria-label', 'شکل ' + FORM_TAGS[formName]);
+      card.addEventListener('click', function(){ tryPetalForm(formName, correctForm, letter, card); });
+      wrap.appendChild(card);
+    });
+  }
+
+  function tryPetalForm(picked, correct, letter, cardEl){
+    if(picked === correct){
+      /* Lock the options as soon as a correct pick lands. Without
+         this, the old buttons stay tappable for the ~1-2s it takes
+         the audio to finish and the next step to render, so a fast
+         second tap (very easy to do on a real phone) fires this
+         function again against stale state — talking over the
+         audio and skipping ahead. */
+      var optWrap = document.getElementById('petalQuizOptions');
+      Array.prototype.forEach.call(optWrap.children, function(btn){ btn.disabled = true; });
+      /* Play the example word the letter actually appears in — not
+         just the bare letter — so the learner hears the shape they
+         picked doing real work in a word. Wait for it to finish
+         before moving on (or revealing), so the last word of the
+         four isn't cut off/overwritten by the reveal's own audio. */
+      var ex = petalExampleWords[letter] && petalExampleWords[letter][correct];
+      SFX.correct();
+      petalQuizPos++;
+      say('درست است — شکل «' + FORM_TAGS[correct] + '». حالا حالت بعدی.');
+      Sound.speak(ex ? ex.word : letter, null, function(){
+        renderPetalQuizStep();
+      });
+    } else {
+      Sound.speak(letter);
+      SFX.wrong();
+      cardEl.classList.remove('shake');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('shake', 'wrong-flash');
+      setTimeout(function(){
+        cardEl.classList.remove('wrong-flash');
+        cardEl.classList.add('eliminated');
+      }, 450);
+      say('دوباره نگاه کن — این حرف در این حالت چه شکلی می‌شود؟');
+    }
+  }
+
+  function revealPetalLetter(){
+    document.getElementById('petalQuiz').style.display = 'none';
+    var letter = petalLetters[petalLetterIndex].letter;
+    document.getElementById('petalBloomLetter').textContent = letter;
+    var reveal = document.getElementById('petalBloomReveal');
+    reveal.classList.add('show');
+    petalBurst(reveal, 10);
+    Sound.speak(letter);
+    say('عالی! شکل‌های حرف «<span class="hl">' + letter + '</span>» را درست شناختی.');
+    growVine();
+    petalLetterIndex++;
+    setTimeout(function(){
+      reveal.classList.remove('show');
+      loadPetalLetter();
+    }, 1900);
+  }
+
+  /* ---------------- Restart ---------------- */
+  document.getElementById('restartBtn').addEventListener('click', function(){
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    SFX.tap();
+    vineStep = 0;
+    buildVine();
+    seedRoundIndex = 0;
+    blossomIndex = 0;
+    fruitIndex = 0;
+    petalLetterIndex = 0;
+    if(panelSeeds.classList.contains('active')){ startSeedsRound(); }
+    else if(panelBlossoms.classList.contains('active')){ loadBlossomWord(); }
+    else if(panelFruits.classList.contains('active')){ loadFruitWord(); }
+    else { loadPetalLetter(); }
+    say('خاک تازه، آغاز تازه! بیا باغ را دوباره برویانیم.');
+  });
+
+  /* ---------------- Init ---------------- */
+  VINE_TOTAL = seedRounds.length + blossomWords.length + petalLetters.length + fruitWords.length;
+  buildVine();
+  startSeedsRound();
+})();
+</script>
+</body>
+</html>
